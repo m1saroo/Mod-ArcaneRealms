@@ -42,14 +42,14 @@ jobs:
           echo "PROJECT_DIR=$(dirname "$PROJECT")" >> "$GITHUB_ENV"
 
       
-     - name: Setup Android SDK
-       run: |
-         echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-         yes | sdkmanager --licenses || true
-         sdkmanager --install \
-           "platform-tools" \
-           "platforms;android-35" \
-           "build-tools;35.0.0"
+      - name: Setup Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          yes | sdkmanager --licenses || true
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Install SDK
         run: |
